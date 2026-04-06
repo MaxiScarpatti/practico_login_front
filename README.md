@@ -1,50 +1,132 @@
-# ISPC-ProgIII-Front
+# 🎨 Frontend de Autenticación con Angular
 
-Repositorio de consulta para la cátedra Programación III del ISPC.
+Este proyecto es el frontend del sistema de login desarrollado con Angular.
 
-## Proyecto: Login Frontend
-
-Este repositorio contiene un proyecto de login desarrollado en Angular, pensado para prácticas de estudiantes de Programación III del ISPC.
-
-### ¿Qué incluye?
-- Formulario de login con validación de usuario y contraseña.
-- Redirección a una pantalla de bienvenida tras el login exitoso.
-- Estructura simple y clara para fines educativos.
-
-## ¿Cómo ejecutar el proyecto?
-
-1. Ingresa a la carpeta del frontend:
-	```
-	cd login-frontend
-	```
-2. Instala las dependencias:
-	```
-	npm install
-	```
-3. Inicia el servidor de desarrollo:
-	```
-	npm start
-	```
-4. Abre tu navegador en [http://localhost:4200/](http://localhost:4200/)
-
-El sistema recargará automáticamente ante cualquier cambio en el código fuente.
-
-## Sobre el login
-- El formulario solicita usuario y contraseña.
-- Al enviar datos válidos, realiza una petición a un backend (por defecto: `http://localhost:8000/api/login/`).
-- Si el login es exitoso, redirige a la pantalla de bienvenida.
-
-## Requisitos
-- Node.js y npm instalados.
-- Angular CLI instalado globalmente (opcional, recomendado):
-  ```
-  npm install -g @angular/cli
-  ```
-
-## Recursos útiles
-- [Documentación Angular CLI](https://angular.dev/tools/cli)
-- [Documentación oficial Angular](https://angular.dev/)
+La idea fue practicar cómo conectar un frontend moderno con una API real, manejar estados de autenticación y construir interfaces más cercanas a algo profesional.
 
 ---
 
-Este proyecto es solo para fines educativos y de práctica.
+## 🚀 Funcionalidades
+
+- Login con JWT
+- Persistencia de sesión ("Recordarme")
+- Recuperar contraseña con OTP
+- Reset de contraseña
+- Validaciones en formularios
+- Mensajes de error y estados de carga
+- Navegación entre vistas
+
+---
+
+## 🧰 Tecnologías
+
+- Angular (standalone components)
+- TypeScript
+- Reactive Forms
+- Angular Router
+- HttpClient
+- CSS personalizado
+
+---
+
+## ⚙️ Instalación
+
+### 1. Clonar repo
+```bash
+git clone <url-del-repo>
+cd practico_login_front/login-frontend
+```
+
+### 2. Instalar dependencias
+```bash
+npm install
+```
+
+---
+
+## ▶️ Ejecutar app
+```bash
+ng serve
+```
+
+Abrir en: `http://localhost:4200`
+
+---
+
+## 🔗 Conexión con backend
+
+El frontend consume:
+```
+http://127.0.0.1:8000/api/
+```
+
+> ⚠️ **Importante:** el backend debe estar corriendo.
+
+---
+
+## 🔐 Flujo de autenticación
+
+### Login
+
+- Usuario ingresa username + password
+- Se envía al backend
+- Se recibe token JWT
+- Se guarda en:
+  - `localStorage` → si marca "Recordarme"
+  - `sessionStorage` → si no
+
+### Recuperar contraseña
+
+1. Usuario ingresa email
+2. Backend genera OTP
+3. Usuario ingresa OTP + nueva contraseña
+4. Se actualiza correctamente
+
+---
+
+## 🧠 Cosas que practiqué
+
+- Manejo de formularios reactivos
+- Validaciones en Angular
+- Consumo de APIs REST
+- Manejo de tokens JWT en frontend
+- Interceptores HTTP
+- Separación de lógica y UI
+
+---
+
+## 📁 Estructura
+```
+src/app/
+ ├── login/
+ ├── home/
+ ├── forgot-password/
+ ├── reset-password/
+ ├── interceptors/
+ ├── app.routes.ts
+```
+
+---
+
+## 🔒 Seguridad
+
+- Uso de JWT
+- Interceptor para enviar token automáticamente
+- Exclusión de endpoints públicos (login, register, reset)
+
+---
+
+## 💡 Mejoras futuras
+
+- Manejo de expiración de token
+- Refresh automático
+- Protección de rutas (guards)
+- Envío real de OTP por email
+- Mejoras visuales (UI/UX)
+
+---
+
+## 📌 Autor
+
+Proyecto académico — Tecnicatura en Desarrollo de Software  
+Orientado a frontend y desarrollo web
