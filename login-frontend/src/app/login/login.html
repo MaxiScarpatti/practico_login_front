@@ -1,14 +1,74 @@
-<div class="login-container">
-  <h2>Login</h2>
-  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-    <div>
-      <label for="username">Username:</label>
-      <input type="text" id="username" formControlName="username" required>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-visual">
+      <div class="circle-bg"></div>
+
+      <div class="laptop">
+        <div class="screen">
+          <div class="user-icon">
+            <div class="head"></div>
+            <div class="body"></div>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+
+      <span class="shape shape-blue top-left"></span>
+      <span class="shape shape-green mid-right"></span>
+      <span class="shape shape-green bottom-left"></span>
+      <span class="shape shape-blue bottom-right"></span>
     </div>
-    <div>
-      <label for="password">Password:</label>
-      <input type="password" id="password" formControlName="password" required>
+
+    <div class="login-form-panel">
+      <h2>Member Login</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            placeholder="Username"
+          />
+          <small class="error" *ngIf="username?.invalid && username?.touched">
+            Ingresá tu usuario.
+          </small>
+        </div>
+
+        <div class="input-group">
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            placeholder="Password"
+          />
+          <small class="error" *ngIf="password?.hasError('required') && password?.touched">
+            Ingresá tu contraseña.
+          </small>
+          <small class="error" *ngIf="password?.hasError('minlength') && password?.touched">
+            Mínimo 8 caracteres.
+          </small>
+        </div>
+
+        <button type="submit" [disabled]="loading || loginForm.invalid">
+          {{ loading ? 'INGRESANDO...' : 'LOGIN' }}
+        </button>
+
+        <div class="form-links">
+          <a routerLink="/forgot-password">Olvidaste tu usuario / contraseña?</a>
+        </div>
+
+        <div class="remember-row">
+          <label>
+            <input type="checkbox" formControlName="rememberMe" />
+            Recordarme
+          </label>
+        </div>
+
+        <p class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+      </form>
     </div>
-    <button type="submit" [disabled]="!loginForm.valid">Login</button>
-  </form>
+  </div>
 </div>
